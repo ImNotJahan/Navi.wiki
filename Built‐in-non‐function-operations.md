@@ -1,0 +1,98 @@
+## QUOTE
+Stops evaluation on atom
+
+`(quote <atom>)`
+
+Can also be written just as `'<atom>`
+
+```
+> (quote (1 2 3 4))
+(1 2 3 4)
+
+> 'hello
+HELLO
+```
+
+## SET
+Sets a symbol to an atom in current environment
+
+`(set <symbol variable_name> <atom value>)` or
+
+`(set (<symbol function_name> <symbol parameter1>...) <closure body>)`
+
+```
+> (set x 10)
+X
+> x
+10
+
+> (set (+1= x y) (= (+ x 1) y))
++1=
+> (+1= 2 3)
+TRUE
+```
+
+## IF
+Returns the first atom if condition is true, returns second atom otherwise
+
+`(if <bool condition> <atom> <atom>)`
+
+```
+> (if (= 1 2) "1 equals 2" "1 does not equal 2")
+"1 does not equal 2"
+
+> (set (absolute_value x) (if (< x 0) (* x -1) x))
+ABSOLUTE_VALUE
+> (absolute_value -3)
+3
+```
+
+## LOAD
+Loads and evaluates file into current environment
+
+`(load <string path_to_file>)`
+
+```
+> (load "navi/ratios.navi")
+
+> (ftor 0.6)
+3:5
+```
+
+## MACRO
+Creates a macro, which is evaluated before the rest of the expression it is in.
+
+`(macro (<symbol name> <symbol parameter>...) <closure body>)`
+
+```
+> (macro (++ var) `(set ,var (+ ,var 1)))
+++
+> (set x 0)
+X
+> (++ x)
+X
+> x
+1
+```
+
+## LAMBDA
+Creates a lambda function
+
+`(lambda (<symbol parameter>...) <closure body>)`
+
+Note that `(set <symbol> <lambda>)` can be written as `(set (<symbol function_name> <symbol parameter1>...) <closure body>)`
+
+```
+> ((lambda (x) (+ 1 x)) 1)
+2
+
+> (set plus1 (lambda (x) (+ 1 x)))
+PLUS1
+> (plus1 1)
+2
+
+> (set (plus1 x) (+ 1 x))
+PLUS1
+> (plus1 1)
+2
+```
