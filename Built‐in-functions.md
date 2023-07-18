@@ -62,3 +62,89 @@ NULL
 ```
 
 The possible symbols it can return are `CHARACTER`, `INTEGER`, `FLOAT`, `FUNCTION`, `SYMBOL`, `PAIR`, `CLOSURE`, `BOOLEAN`, `MACRO`, `STRING`, `RATIO`, and `BIGNUM`.
+
+## =
+Returns if two atoms of the same type are equal.
+
+`(= <atom> <atom>)`
+
+Only supports integers, floats, null, symbols, characters, and booleans. It can also compare integers and floats despite being different types.
+
+## <
+Returns if the first number is less than the second number
+
+`(< <number> <number>)`
+
+## AND
+Returns if two booleans are true
+
+`(and <bool> <bool>)`
+
+## OR
+Returns if at least one boolean is true
+
+`(or <bool> <bool>)`
+
+## PRINT
+Writes an atom to the REPL. Calls the [print_expr](https://github.com/ImNotJahan/Navi/blob/master/src/print.cpp#L5) function internally.
+
+`(print <atom>)`
+
+Useful for writing something to the REPL from a file, but otherwise not very useful since `print_expr` is already called for every expression.
+
+```
+> (print "hi")
+hi
+hi
+
+> (print +)
+BUILTIN_FUNCTION
+BUILTIN_FUNCTION
+```
+
+## INT
+Converts a number to an int
+
+`(int <number>)`
+
+## FLOAT
+Converts a number to a float
+
+`(float <number>)`
+
+## RATIO
+Creates a ratio from a numerator and denominator
+
+`(ratio <integer numerator> <integer denominator>)`
+
+See [ratios.navi](https://github.com/ImNotJahan/Navi/wiki/ratios.navi) for more functions related to ratios.
+
+```
+> (ratio 3 4)
+3:4
+```
+
+## NUMERATOR
+Gets the numerator of a ratio
+
+`(numerator <ratio>)`
+
+## DENOMINATOR
+Gets the denominator of a ratio
+
+`(denominator <ratio>)`
+
+## ERROR
+Throws an error
+
+`(error <string type> [string details] [string called_from])`
+
+The acceptable strings for the type parameter are `"SYNTAX"`, `"OK"`, `"ARGS"`, `"UNBOUND"`, `"TYPE"`, and `"EMPTY"`.
+
+```
+> (error "SYNTAX" "Life is meaningless")
+Syntax error - Life is meaningless
+
+> (error "ARGS" "Something happened" "example_function")
+Argument error - example_function - Something happened
+```
