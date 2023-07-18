@@ -1,4 +1,3 @@
-# ratios.navi
 Adds various functions for using ratios
 
 
