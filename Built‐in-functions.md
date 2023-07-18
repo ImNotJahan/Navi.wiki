@@ -148,3 +148,13 @@ Syntax error - Life is meaningless
 > (error "ARGS" "Something happened" "example_function")
 Argument error - example_function - Something happened
 ```
+
+## APPLY
+Applies a function to arguments
+
+`(apply <closure or function> <pair args>)`
+
+```
+> (apply + '(1 2))
+3
+```
