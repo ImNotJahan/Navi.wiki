@@ -10,15 +10,15 @@ Returns if a is greater than b
 
 `(> <number a> <number b>)`
 
-## !
+## not
 Returns true if false, and false if true
 
-`(! <bool>)`
+`(not <bool>)`
 
-## !=
+## not=
 Returns if a does not equal b. Uses the built-in = function.
 
-`(!= <atom a> <atom b>)`
+`(not= <atom a> <atom b>)`
 
 ## null?
 Returns if an atom is null
