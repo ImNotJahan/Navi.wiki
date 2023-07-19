@@ -1,9 +1,53 @@
-The part of the standard library for Navi. Automatically included by the interpreter (assuming the file exists).
+The part of the standard library for Navi. It's automatically included by the interpreter (assuming the file exists).
+
+# Math
+
+## exp
+Returns x to the y power
+
+`(exp <number x> <number y>)`
+
+## square
+Returns a number squared
+
+`(square <number>)`
 
 ## abs
 Returns the absolute value of a number
 
 `(abs <number>)`
+
+## gcd
+Returns the greatest common denominator of numbers
+
+`(gcd <number>...)`
+
+```
+> (gcd 75 10 1000 95)
+5
+```
+
+## remove_decimal
+Multiplies a float by 10 until it no longer has a decimal portion, then returns it
+
+`(remove_decimal <float>)`
+
+```
+> (remove_decimal 3.153)
+3153
+```
+
+## remainder
+Returns the remainder of a divided by b.
+
+`(remainder <number a> <number b>)`
+
+# Comparisons
+
+## u=
+If a and b are different types, returns false, otherwise returns if a equals b
+
+`(u= <atom a> <atom b>)`
 
 ## >
 Returns if a is greater than b
@@ -25,6 +69,11 @@ Returns if an atom is null
 
 `(null? <atom>)`
 
+## non_null?
+Returns if an atom is not null
+
+`(non_null? <atom>)`
+
 ## pair?
 Returns if an atom is a pair
 
@@ -35,20 +84,32 @@ Returns if number is positive
 
 `(positive? <number>)`
 
+## even?
+Returns if a number is even
+
+`(even? <number>)`
+
+## odd?
+Returns if a number is odd
+
+`(odd? <number>)`
+
+# Lists
+
 ## length
 Returns the length of a list
 
 `(length <pair list>)`
 
-## exp
-Returns x to the y power
+## fold_left
+See [wikipedia](https://en.wikipedia.org/wiki/Fold_(higher-order_function))
 
-`(exp <number x> <number y>)`
+`(fold_left <function procedure> <atom init> <pair list>)` 
 
-## square
-Returns a number squared
+## fold_right
+Also see [wikipedia](https://en.wikipedia.org/wiki/Fold_(higher-order_function))
 
-`(square <number>)`
+`(fold_left <function procedure> <atom init> <pair list>)` 
 
 ## list
 Returns a list of items
@@ -70,10 +131,12 @@ Gets the first pointer of the second pointer of a pair
 
 `(hail <pair>)`
 
-## u=
-If a and b are different types, returns false, otherwise returns if a equals b
+## get
+Gets the nth item in a list
 
-`(u= <atom a> <atom b>)`
+`(get <pair list> <int nth>)`
+
+# Variables
 
 ## ++
 Increments a variable by one
@@ -85,3 +148,39 @@ Decrements a variable by one
 
 `(-- <symbol variable>)`
 
+## +=
+Increments var by value
+
+`(+= <symbol var> <number value>)
+
+## -=
+Decrements var by value
+
+`(-= <symbol var> <number value>)
+
+## *=
+Sets the value of var to var * value
+
+`(*= <symbol var> <number value>)`
+
+## /=
+Sets the value of var to var / value
+
+`(/= <symbol var> <number value>)`
+
+## let
+Creates variables that can be accessed from inside of it.
+
+`(let (<(symbol variable_name atom variable_value)>...) <closure body>)`
+
+```
+> (let ((x 0)) (+ x 1))
+1
+> x
+Unbound error - No symbol X
+```
+
+## count
+Counts up to n inefficiently. Used for stress testing.
+
+`(count <int n>)`
