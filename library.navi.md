@@ -136,6 +136,26 @@ Gets the nth item in a list
 
 `(get <pair list> <int nth>)`
 
+## unary-map
+Applies an operation to every element in a list
+
+`(unary-map <function> <pair list>)`
+
+```
+> (unary-map square '(1 2 3))
+(1 4 9)
+```
+
+## map
+Applies an operation requiring two arguments between two elements in the provided lists.
+
+`(map <function> <pair> <pair>)`
+
+```
+> (map + '(1 2 3) '(9 1 4))
+(10 3 7)
+```
+
 # Variables
 
 ## ++
@@ -179,6 +199,8 @@ Creates variables that can be accessed from inside of it.
 > x
 Unbound error - No symbol X
 ```
+
+# Other
 
 ## count
 Counts up to n inefficiently. Used for stress testing.
