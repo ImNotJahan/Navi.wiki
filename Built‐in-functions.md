@@ -18,13 +18,13 @@ Returns the second pointer of a pair
 (2 3 4)
 ```
 
-## CONS
+## PAIR
 Returns a pair made from two atoms
 
-`(cons <atom head> <atom tail>)`
+`(pair <atom head> <atom tail>)`
 
 ```
-> (cons 1 (cons 2 null))
+> (pair 1 (cons 2 null))
 (1 2)
 ```
 
@@ -48,20 +48,20 @@ Divides two numbers
 
 `(/ <number> <number>)`
 
-## TYPE
+## TYPE_OF
 Returns the type of an atom as a symbol, or returns null if atom is null.
 
-`(type <atom>)`
+`(type_of <atom>)`
 
 ```
-> (type 3.2)
+> (type_of 3.2)
 FLOAT
 
-> (type (type null))
+> (type_of (type null))
 NULL
 ```
 
-The possible symbols it can return are `CHARACTER`, `INTEGER`, `FLOAT`, `FUNCTION`, `SYMBOL`, `PAIR`, `CLOSURE`, `BOOLEAN`, `MACRO`, `STRING`, `RATIO`, and `BIGNUM`.
+The possible symbols it can return are `CHARACTER`, `INTEGER`, `FLOAT`, `FUNCTION`, `SYMBOL`, `PAIR`, `CLOSURE`, `BOOLEAN`, `EXPANSION`, `STRING`, `RATIO`, and `BIGNUM`.
 
 ## =
 Returns if two atoms of the same type are equal.
@@ -85,19 +85,19 @@ Returns if at least one boolean is true
 
 `(or <bool> <bool>)`
 
-## PRINT
-Writes an atom to the REPL. Calls the [print_expr](https://github.com/ImNotJahan/Navi/blob/master/src/print.cpp#L5) function internally.
+## SAY
+Writes an atom to the REPL. Calls the [say_expr](https://github.com/ImNotJahan/Navi/blob/master/src/print.cpp#L5) function internally.
 
-`(print <atom>)`
+`(say <atom>)`
 
 Useful for writing something to the REPL from a file, but otherwise not very useful since `print_expr` is already called for every expression.
 
 ```
-> (print "hi")
+> (say "hi")
 hi
 hi
 
-> (print +)
+> (say +)
 BUILTIN_FUNCTION
 BUILTIN_FUNCTION
 ```
