@@ -59,13 +59,13 @@ Loads and evaluates file into current environment
 3:5
 ```
 
-## MACRO
+## EXPANSION
 Creates a macro, which is evaluated before the rest of the expression it is in.
 
-`(macro (<symbol name> <symbol parameter>...) <closure body>)`
+`(expansion (<symbol name> <symbol parameter>...) <closure body>)`
 
 ```
-> (macro (++ var) `(set ,var (+ ,var 1)))
+> (expansion (++ var) `(set ,var (+ ,var 1)))
 ++
 > (set x 0)
 X
