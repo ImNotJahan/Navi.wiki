@@ -1,5 +1,17 @@
 Adds various functions for using ratios
 
+## =ratio
+Compares two ratios
+
+`(=ratio <ratio> <ratio>)`
+
+```
+> (=ratio (ratio 3 4) (ratio 3 4))
+TRUE
+
+> (=ratio (ratio 50 100) (ratio 1 2))
+TRUE
+```
 
 ## +ratio
 Adds two ratios
