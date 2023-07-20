@@ -59,7 +59,7 @@ Loads and evaluates file into current environment
 3:5
 ```
 
-## EXPANSION
+## EXPAND
 Creates a macro, which is evaluated before the rest of the expression it is in.
 
 `(expansion (<symbol name> <symbol parameter>...) <closure body>)`
