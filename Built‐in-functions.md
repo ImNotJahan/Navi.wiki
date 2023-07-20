@@ -158,3 +158,18 @@ Applies a function to arguments
 > (apply + '(1 2))
 3
 ```
+
+## STRING
+Turns a pair into a string
+
+`(string <pair>)`
+
+```
+> (string '(#h #e #l #l #o))
+hello
+```
+
+## BIGNUM
+Turns pair into bignum
+
+`(bignum <pair>)`
