@@ -62,10 +62,10 @@ Loads and evaluates file into current environment
 ## EXPAND
 Creates a macro, which is evaluated before the rest of the expression it is in.
 
-`(expansion (<symbol name> <symbol parameter>...) <closure body>)`
+`(expand (<symbol name> <symbol parameter>...) <closure body>)`
 
 ```
-> (expansion (++ var) `(set ,var (+ ,var 1)))
+> (expand (++ var) `(set ,var (+ ,var 1)))
 ++
 > (set x 0)
 X
