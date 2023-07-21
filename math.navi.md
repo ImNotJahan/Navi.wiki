@@ -44,3 +44,8 @@ Returns the remainder of a divided by b.
 Returns if a is divisible by b
 
 `(divisible <number a> <number b>)`
+
+## factorial
+Gets the nth factorial
+
+`(factorial <number nth>)`
