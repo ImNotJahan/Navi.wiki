@@ -54,6 +54,16 @@ Returns if a is greater than b
 
 `(> <number a> <number b>)`
 
+## >=
+Returns if a is greater than or equal to b
+
+`(>= <number a> <number b>)`
+
+## <=
+Returns if a is smaller than or equal to b
+
+`(<= <number a> <number b>)`
+
 ## not
 Returns true if false, and false if true
 
@@ -136,6 +146,11 @@ Gets the nth item in a list
 
 `(get <pair list> <int nth>)`
 
+## in
+Returns if x is in list
+
+`(in <atom x> <pair list>)`
+
 ## unary-map
 Applies an operation to every element in a list
 
@@ -206,3 +221,23 @@ Unbound error - No symbol X
 Counts up to n inefficiently. Used for stress testing.
 
 `(count <int n>)`
+
+## break
+Breaks out of evaluation
+
+`(break)`
+
+## when
+When predicate is true, does body, otherwise returns null
+
+`(when <bool predicate> <closure body>...)`
+
+## do
+Does body
+
+`(do <closure body>...)`
+
+```
+> (do (set a 0) (++ a) a)
+1
+```
