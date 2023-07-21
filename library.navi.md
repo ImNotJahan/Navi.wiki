@@ -204,3 +204,44 @@ Does body
 Prints a newline to the console
 
 `(newline)`
+
+## check_type
+Throws a type error if variable is not of type
+If type is a pair, it will check if the type of variable is in type
+
+Returns null if variable is of type
+
+`(check_type <atom variable> <symbol type> <string from>)`
+
+```
+> (check_type 10 'integer "someplace")
+NULL
+
+> (check_type "hello" 'ratio "hi")
+Type error - hi - Expected RATIO but got STRING
+
+> (check_type 12.4 '(integer float bignum) "some_number_function")
+NULL
+```
+
+# Strings
+
+## +ctos
+Appends a character to a string
+
+`(+ctos <string> <char>)`
+
+```
+> (+ctos "this is a string" #!)
+this is a string!
+```
+
+## +string
+Concatenates two strings
+
+`(+string <string> <string>)`
+
+```
+> (+string "hello " "there")
+hello there
+```
