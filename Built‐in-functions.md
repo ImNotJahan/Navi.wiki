@@ -102,6 +102,19 @@ BUILTIN_FUNCTION
 BUILTIN_FUNCTION
 ```
 
+## LISTEN
+Listens for input and returns it as a string
+
+`(listen)`
+
+```
+> (set input (listen))
+type anything
+INPUT
+> input
+type anything
+```
+
 ## INT
 Converts a number to an int
 
