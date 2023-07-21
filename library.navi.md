@@ -1,47 +1,5 @@
 The part of the standard library for Navi. It's automatically included by the interpreter (assuming the file exists).
 
-# Math
-
-## exp
-Returns x to the y power
-
-`(exp <number x> <number y>)`
-
-## square
-Returns a number squared
-
-`(square <number>)`
-
-## abs
-Returns the absolute value of a number
-
-`(abs <number>)`
-
-## gcd
-Returns the greatest common denominator of numbers
-
-`(gcd <number>...)`
-
-```
-> (gcd 75 10 1000 95)
-5
-```
-
-## remove_decimal
-Multiplies a float by 10 until it no longer has a decimal portion, then returns it
-
-`(remove_decimal <float>)`
-
-```
-> (remove_decimal 3.153)
-3153
-```
-
-## remainder
-Returns the remainder of a divided by b.
-
-`(remainder <number a> <number b>)`
-
 # Comparisons
 
 ## u=
@@ -241,3 +199,8 @@ Does body
 > (do (set a 0) (++ a) a)
 1
 ```
+
+## newline
+Prints a newline to the console
+
+`(newline)`
