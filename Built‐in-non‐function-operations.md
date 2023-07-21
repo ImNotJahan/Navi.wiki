@@ -96,3 +96,13 @@ PLUS1
 > (plus1 1)
 2
 ```
+
+## REFLECT
+Evaluates a string
+
+`(reflect <string>)`
+
+```
+> (reflect "(+ 10 5)")
+15
+```
