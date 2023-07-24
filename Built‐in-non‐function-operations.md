@@ -50,13 +50,20 @@ ABSOLUTE_VALUE
 ## LOAD
 Loads and evaluates file into current environment
 
-`(load <string path_to_file>)`
+`(load <string path_to_file> [string functions_to_load])`
+
+If functions_to_load isn't specify, all functions in the file will be loaded. functions_to_load should be formatted as "symbol1 symbol2 ..."
 
 ```
 > (load "navi/ratios.navi")
-
 > (ftor 0.6)
 3:5
+
+> (load "navi/math.navi" "exp square")
+> (square 123456789)
+15241578750190521
+> (abs -1)
+Unbound error - No symbol ABS
 ```
 
 ## EXPAND
