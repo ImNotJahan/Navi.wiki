@@ -202,6 +202,18 @@ Does body
 1
 ```
 
+## sayline
+Says something and adds a new line after it
+
+`(sayline <atom>)`
+
+```
+> (repeat 3 (sayline 'hello))
+hello
+hello
+hello
+```
+
 ## newline
 Prints a newline to the console
 
