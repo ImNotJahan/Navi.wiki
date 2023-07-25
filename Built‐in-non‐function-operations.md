@@ -32,6 +32,26 @@ X
 TRUE
 ```
 
+# CHANGE
+Changes a symbols value.
+
+`(change <symbol> <atom value>)`
+
+The difference between using `change` and `set` to change the value of a variable, is that with set you can only change a variable in the current environment. With change, you can also modify the value of a variable in a parent environment.
+
+```
+> (set a 100)
+A
+> (do (set a 3))
+A
+> a
+100
+> (do (change a 3))
+A
+> a
+3
+```
+
 ## IF
 Returns the first atom if condition is true, returns second atom otherwise
 
