@@ -32,7 +32,7 @@ X
 TRUE
 ```
 
-# CHANGE
+## CHANGE
 Changes a symbols value.
 
 `(change <symbol> <atom value>)`
