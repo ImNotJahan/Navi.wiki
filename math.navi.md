@@ -49,3 +49,13 @@ Returns if a is divisible by b
 Gets the nth factorial
 
 `(factorial <number nth>)`
+
+## even?
+Returns if a number is even
+
+`(even? <number>)`
+
+## odd?
+Returns if a number is odd
+
+`(odd? <number>)`
