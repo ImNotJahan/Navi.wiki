@@ -52,15 +52,17 @@ Returns if number is positive
 
 `(positive? <number>)`
 
-## even?
-Returns if a number is even
+## type?
+Returns if atom is type
 
-`(even? <number>)`
+`(type? <atom> <symbol type>)`
 
-## odd?
-Returns if a number is odd
-
-`(odd? <number>)`
+```
+> (type? '(1 2 3) 'pair)
+TRUE
+> (type? "hello" 'integer)
+FALSE
+```
 
 # Lists
 
@@ -244,4 +246,54 @@ Concatenates two strings
 ```
 > (+string "hello " "there")
 hello there
+```
+
+# Loops
+
+## Repeat
+Does body n times
+
+`(repeat <integer n> <closure body...>)`
+
+```
+> (repeat 3 (sayline "again and"))
+again and
+again and
+again and
+```
+
+## While
+Does body while predicate is true
+
+`(while <boolean predicate> <closure body...>)`
+
+```
+> (set a 1)
+A
+> (while (< a 100) (*= a 2) (sayline a))
+2
+4
+8
+16
+32
+64
+128
+NULL
+```
+
+## For
+For looping through body a number of times.
+
+`(for <closure init> <boolean predicate> <closure each> <closure body...>)`
+
+A for loop first performs init, then while predicate is true does body and each
+
+```
+> (for (set i 0) (< i 5) (++ i) (sayline i))
+0
+1
+2
+3
+4
+NULL
 ```
