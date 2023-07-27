@@ -131,6 +131,19 @@ Applies an operation requiring two arguments between two elements in the provide
 (10 3 7)
 ```
 
+## range
+Returns a list containing numbers in range start to end.
+
+`(range <int start> <int end>)`
+
+```
+> (range 1 10)
+(1 2 3 4 5 6 7 8 9 10)
+
+> (range 2 -4)
+(2 1 0 -1 -2 -3 -4)
+```
+
 # Variables
 
 ## ++
@@ -262,7 +275,7 @@ hello there
 
 # Loops
 
-## Repeat
+## repeat
 Does body n times
 
 `(repeat <integer n> <closure body...>)`
@@ -274,7 +287,7 @@ again and
 again and
 ```
 
-## While
+## while
 Does body while predicate is true
 
 `(while <boolean predicate> <closure body...>)`
@@ -293,7 +306,7 @@ A
 NULL
 ```
 
-## For
+## for
 For looping through body a number of times.
 
 `(for <closure init> <boolean predicate> <closure each> <closure body...>)`
@@ -308,4 +321,16 @@ A for loop first performs init, then while predicate is true does body and each
 3
 4
 NULL
+```
+
+Can also be written `(for <symbol item> in <pair items>)` which is equivalent to a for_each statement
+
+## for_each
+Loops through each item in list items and sets the variable of name item to the item. Evaluates body each iteration.
+
+`(for_each <symbol item> <pair items>)`
+
+```
+> (for_each n (list 1 2 3 4 5) (say n))
+12345
 ```
