@@ -186,3 +186,8 @@ hello
 Turns pair into bignum
 
 `(bignum <pair>)`
+
+## REMAINDER
+Returns the remainder of a divided by b.
+
+`(remainder <number a> <number b>)`
