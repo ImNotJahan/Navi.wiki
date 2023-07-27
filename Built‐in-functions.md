@@ -44,7 +44,7 @@ Multiplies two numbers
 `(* <number> <number>)`
 
 ## /
-Divides two numbers
+Divides two numbers. If both numbers are integers and the result would have a remainder, ex. 1/3, the result is returned as a ratio.
 
 `(/ <number> <number>)`
 
