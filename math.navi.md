@@ -35,11 +35,6 @@ Multiplies a float by 10 until it no longer has a decimal portion, then returns 
 3153
 ```
 
-## remainder
-Returns the remainder of a divided by b.
-
-`(remainder <number a> <number b>)`
-
 ## divisible
 Returns if a is divisible by b
 
