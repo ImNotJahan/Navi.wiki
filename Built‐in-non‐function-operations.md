@@ -18,10 +18,12 @@ Sets a symbol to an atom in current environment
 
 `(set <symbol variable_name> <atom value>)` or
 
+`(set <symbol variable_name> to <atom value>)` or
+
 `(set (<symbol function_name> <symbol parameter1>...) <closure body>)`
 
 ```
-> (set x 10)
+> (set x to 10)
 X
 > x
 10
@@ -55,10 +57,12 @@ A
 ## IF
 Returns the first atom if condition is true, returns second atom otherwise
 
-`(if <bool condition> <atom> <atom>)`
+`(if <bool condition> <atom> <atom>)` or
+
+`(if <bool condition> then <atom> otherwise <atom>)`
 
 ```
-> (if (= 1 2) "1 equals 2" "1 does not equal 2")
+> (if (= 1 2) then "1 equals 2" otherwise "1 does not equal 2")
 "1 does not equal 2"
 
 > (set (absolute_value x) (if (< x 0) (* x -1) x))
