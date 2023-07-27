@@ -144,6 +144,16 @@ Returns a list containing numbers in range start to end.
 (2 1 0 -1 -2 -3 -4)
 ```
 
+## push
+Adds a value to the start of a list
+
+`(push <atom value> to <pair list>)`
+
+## pop
+Removes the top value in a list
+
+`(pop <pair list>)`
+
 # Variables
 
 ## ++
@@ -190,6 +200,11 @@ Unbound error - No symbol X
 
 # Other
 
+## //
+Returns a divided by b as an integer
+
+`(// <number a> <number b>)`
+
 ## count
 Counts up to n inefficiently. Used for stress testing.
 
@@ -203,7 +218,12 @@ Breaks out of evaluation
 ## when
 When predicate is true, does body, otherwise returns null
 
-`(when <bool predicate> <closure body>...)`
+`(when <bool predicate> do <closure body>...)`
+
+## unless
+Unless predicate is true, does body, otherwise returns null
+
+`(when <bool predicate> do <closure body>...)`
 
 ## do
 Does body
@@ -251,37 +271,20 @@ Type error - hi - Expected RATIO but got STRING
 NULL
 ```
 
-# Strings
+## assert_that
+If statement is false, throws an error.
 
-## +ctos
-Appends a character to a string
-
-`(+ctos <string> <char>)`
-
-```
-> (+ctos "this is a string" #!)
-this is a string!
-```
-
-## +string
-Concatenates two strings
-
-`(+string <string> <string>)`
-
-```
-> (+string "hello " "there")
-hello there
-```
+`(assert_that <bool statement>)`
 
 # Loops
 
 ## repeat
 Does body n times
 
-`(repeat <integer n> <closure body...>)`
+`(repeat <integer n> times <closure body...>)`
 
 ```
-> (repeat 3 (sayline "again and"))
+> (repeat 3 times (sayline "again and"))
 again and
 again and
 again and
@@ -290,12 +293,12 @@ again and
 ## while
 Does body while predicate is true
 
-`(while <boolean predicate> <closure body...>)`
+`(while <boolean predicate> do <closure body...>)`
 
 ```
-> (set a 1)
+> (set a to 1)
 A
-> (while (< a 100) (*= a 2) (sayline a))
+> (while (< a 100) do (*= a 2) (sayline a))
 2
 4
 8
@@ -306,15 +309,20 @@ A
 NULL
 ```
 
+## until
+Does body until predicate is true
+
+`(until <boolean predicate> do <closure body...>)`
+
 ## for
 For looping through body a number of times.
 
-`(for <closure init> <boolean predicate> <closure each> <closure body...>)`
+`(for <closure init> <boolean predicate> <closure each> do <closure body...>)`
 
 A for loop first performs init, then while predicate is true does body and each
 
 ```
-> (for (set i 0) (< i 5) (++ i) (sayline i))
+> (for (set i 0) (< i 5) do (++ i) (sayline i))
 0
 1
 2
@@ -328,9 +336,9 @@ Can also be written `(for <symbol item> in <pair items>)` which is equivalent to
 ## for_each
 Loops through each item in list items and sets the variable of name item to the item. Evaluates body each iteration.
 
-`(for_each <symbol item> <pair items>)`
+`(for_each <symbol item> <pair items> do <closure body...>)`
 
 ```
-> (for_each n (list 1 2 3 4 5) (say n))
+> (for_each n (list 1 2 3 4 5) do (say n))
 12345
 ```
