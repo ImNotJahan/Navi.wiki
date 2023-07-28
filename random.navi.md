@@ -17,6 +17,16 @@ Generates a random number between min and max
 4
 ```
 
+## set_random_seed
+Sets the seed of the random algorithm. By default the random seed is the unix timestamp at the time of random_builtin's load.
+
+`(set_random_seed <int>)`
+
+## get_random_seed
+Returns the seed being used by the random algorithm.
+
+`(get_random_seed)`
+
 ## random_float
 Generates a random float between 1 and 0
 
