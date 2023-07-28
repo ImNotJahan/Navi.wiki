@@ -37,7 +37,9 @@ TRUE
 ## CHANGE
 Changes a symbols value.
 
-`(change <symbol> <atom value>)`
+`(change <symbol> <atom value>)` or
+
+`(change <symbol> to <atom value>)`
 
 The difference between using `change` and `set` to change the value of a variable, is that with set you can only change a variable in the current environment. With change, you can also modify the value of a variable in a parent environment.
 
