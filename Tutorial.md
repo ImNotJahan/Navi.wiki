@@ -21,7 +21,7 @@ Functions can also be passed as parameters
 
 This is the same as 10 + 5 - 7 * 10 / 2
 
-To create a variable or function, you use the `set`function in the format `(set name value)`. For example:
+To create a variable or function, you use the `set` function in the format `(set name value)` or `(set name sugar value)`. For example:
 
 ```
 > (set x 5)
@@ -29,6 +29,17 @@ X
 > (* x 2)
 10
 ```
+
+or
+
+```
+> (set something to 10)
+SOMETHING
+> something
+10
+```
+
+"Sugar" can be any word you want, as it's ignored by the interpreter. The reason it's there is so that you can write more human readable code. Both the sugar and the name are called "symbols", which can be any word without spaces.
 
 The value of a variable can be anything, including a function:
 
