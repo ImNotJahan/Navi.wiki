@@ -2,12 +2,12 @@ The part of the standard library for Navi. It's automatically included by the in
 
 # Comparisons
 
-## AND
+## and
 Returns if both values are true
 
 `(and <bool> <bool>)`
 
-## OR
+## or
 Returns if at least one value is true
 
 `(or <bool> <bool>)`
