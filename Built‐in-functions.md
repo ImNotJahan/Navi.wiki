@@ -75,16 +75,6 @@ Returns if the first number is less than the second number
 
 `(< <number> <number>)`
 
-## AND
-Returns if two booleans are true
-
-`(and <bool> <bool>)`
-
-## OR
-Returns if at least one boolean is true
-
-`(or <bool> <bool>)`
-
 ## SAY
 Writes an atom to the REPL. Calls the [say_expr](https://github.com/ImNotJahan/Navi/blob/master/src/print.cpp#L5) function internally.
 
