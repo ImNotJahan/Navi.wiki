@@ -2,10 +2,15 @@ The part of the standard library for Navi. It's automatically included by the in
 
 # Comparisons
 
-## u=
-If a and b are different types, returns false, otherwise returns if a equals b
+## AND
+Returns if both values are true
 
-`(u= <atom a> <atom b>)`
+`(and <bool> <bool>)`
+
+## OR
+Returns if at least one value is true
+
+`(or <bool> <bool>)`
 
 ## >
 Returns if a is greater than b
